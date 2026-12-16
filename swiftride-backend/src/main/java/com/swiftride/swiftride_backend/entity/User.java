@@ -10,17 +10,21 @@ import lombok.Data;
 public class User {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "user_id")
         private Long userId;    
 
-        @Column(nullable = false)
+        @Column(name = "full_name", nullable = false)
         private String fullName;
-
-        @Column( nullable = false, unique = true)
+        
+        @Column( name = "email", nullable = false, unique = true)
         private String email;
 
-        @Column(nullable = false )
+        @Column(name = "password", nullable = false)
+        private String password;
+
+        @Column(name = "phone", nullable = false )
         private String phone;
 
-        @Column (nullable = false)
+        @Column (name = "role", nullable = false)
         private String role;
 }
