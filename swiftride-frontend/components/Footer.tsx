@@ -115,16 +115,16 @@ const LinkedInIcon = (p: IconProps) => (
 /* -------------------------------------------------------------------------- */
 
 const socials: { label: string; href: string; icon: ReactNode }[] = [
-  { label: "Facebook", href: "https://facebook.com", icon: <FacebookIcon className="h-5 w-5" /> },
-  { label: "Instagram", href: "https://instagram.com", icon: <InstagramIcon className="h-5 w-5" /> },
-  { label: "X", href: "https://x.com", icon: <XIcon className="h-[18px] w-[18px]" /> },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: <LinkedInIcon className="h-5 w-5" /> },
+  { label: "Facebook", href: "https://facebook.com", icon: <FacebookIcon className="h-4 w-4" /> },
+  { label: "Instagram", href: "https://instagram.com", icon: <InstagramIcon className="h-4 w-4" /> },
+  { label: "X", href: "https://x.com", icon: <XIcon className="h-[15px] w-[15px]" /> },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: <LinkedInIcon className="h-4 w-4" /> },
 ];
 
 const linkClass =
   "text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:underline underline-offset-4";
 
-const headingClass = "mb-5 text-lg font-semibold uppercase tracking-wide text-white";
+const headingClass = "mb-3.5 text-[15px] font-semibold uppercase text-white";
 
 /* -------------------------------------------------------------------------- */
 /*  Footer                                                                    */
@@ -133,27 +133,27 @@ const headingClass = "mb-5 text-lg font-semibold uppercase tracking-wide text-wh
 export default function Footer() {
   return (
     <footer className="bg-[#0f2a44] font-sans text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 pb-10 pt-16 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1324px] px-6 pb-10 pt-14 sm:px-8 xl:px-0">
         {/* Top grid */}
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.9fr_1fr_1fr_1fr_1.1fr] lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-9">
           {/* Brand */}
-          <div className="max-w-md">
-            <a href="/" className="inline-flex items-center gap-4" aria-label="SwiftRide Mobility AG home">
-              <BusIcon className="h-6 w-6 text-orange-500" />
+          <div className="max-w-[360px]">
+            <a href="/" className="inline-flex items-center gap-3.5" aria-label="SwiftRide Mobility AG home">
+              <BusIcon className="h-[17px] w-[17px] text-orange-500" />
               <span className="flex flex-col leading-none">
-                <span className="text-[28px] font-bold tracking-tight text-white">SwiftRide</span>
-                <span className="mt-1.5 text-[13px] font-semibold uppercase tracking-[0.3em] text-slate-300">
+                <span className="text-[19px] font-bold tracking-tight text-white">SwiftRide</span>
+                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-slate-300">
                   Mobility AG
                 </span>
               </span>
             </a>
 
-            <p className="mt-6 text-lg leading-8 text-slate-300">
+            <p className="mt-4 text-[15px] leading-6 text-slate-300">
               Premium coach travel across Switzerland and Europe. Comfortable journeys,
               affordable fares, and effortless booking.
             </p>
 
-            <ul className="mt-8 flex gap-3">
+            <ul className="mt-5 flex gap-2">
               {socials.map(({ label, href, icon }) => (
                 <li key={label}>
                   <a
@@ -161,7 +161,7 @@ export default function Footer() {
                     aria-label={label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-[60px] w-[60px] items-center justify-center rounded-xl bg-[#1d3a58] text-white transition-colors hover:bg-[#274a6e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1d3a58] text-white transition-colors hover:bg-[#274a6e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
                   >
                     {icon}
                   </a>
@@ -174,7 +174,7 @@ export default function Footer() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className={headingClass}>{col.title}</h3>
-              <ul className="space-y-4 text-lg">
+              <ul className="space-y-3 text-[15px] leading-6">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a href={l.href} className={linkClass}>
@@ -189,10 +189,10 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className={headingClass}>Get in touch</h3>
-            <ul className="space-y-5 text-lg">
+            <ul className="space-y-3.5 text-[15px]">
               <li className="flex items-start gap-3">
-                <PinIcon className="mt-0.5 h-6 w-6 shrink-0 text-orange-500" />
-                <address className="not-italic leading-8">
+                <PinIcon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-orange-500" />
+                <address className="not-italic leading-[22px]">
                   Bahnhofstrasse 21,
                   <br />
                   8001 Zurich,
@@ -201,13 +201,13 @@ export default function Footer() {
                 </address>
               </li>
               <li className="flex items-center gap-3">
-                <PhoneIcon className="h-6 w-6 shrink-0 text-orange-500" />
+                <PhoneIcon className="h-[18px] w-[18px] shrink-0 text-orange-500" />
                 <a href="tel:+41445550120" className={linkClass}>
                   +41 44 555 01 20
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <MailIcon className="h-6 w-6 shrink-0 text-orange-500" />
+                <MailIcon className="h-[18px] w-[18px] shrink-0 text-orange-500" />
                 <a href="mailto:hello@swiftride.ch" className={linkClass}>
                   hello@swiftride.ch
                 </a>
@@ -217,14 +217,14 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="mt-14 border-t border-white/10" />
+        <hr className="mt-10 border-t border-white/10" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-4 pt-12 text-base sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-9 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-slate-300">
             &copy; {new Date().getFullYear()} SwiftRide Mobility AG. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.label}>
                 <a href={l.href} className={linkClass}>
