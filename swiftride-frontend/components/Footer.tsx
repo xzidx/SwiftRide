@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from "react";
+import CurrentYear from "@/components/CurrentYear";
 
 /* -------------------------------------------------------------------------- */
 /*  Data                                                                      */
