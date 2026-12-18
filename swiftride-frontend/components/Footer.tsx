@@ -1,6 +1,5 @@
 import { Inter } from "next/font/google";
 import type { ReactNode, SVGProps } from "react";
-import CurrentYear from "@/components/CurrentYear";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -225,9 +224,6 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 !pt-6 text-sm sm:!pt-9 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-slate-300">
-            &copy; <CurrentYear /> SwiftRide Mobility AG. All rights reserved.
-          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.label}>
