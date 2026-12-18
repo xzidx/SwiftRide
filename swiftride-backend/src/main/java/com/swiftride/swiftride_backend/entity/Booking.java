@@ -13,7 +13,7 @@ public class Booking {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userId;
+    private Long bookingId;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
