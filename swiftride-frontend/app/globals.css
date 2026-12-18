@@ -1,252 +1,68 @@
-  @import "tailwindcss";
-  :root {
-    /* BRAND COLORS */
-    --primary: #102A43;
-    --primary-light: #243F5A;
-    --primary-dark: #0B1F33;
 
-    --accent: #FF8A35;
-    --accent-hover: #F47720;
-    --accent-light: #FFF1E6;
+@import "tailwindcss";
 
-    /* BACKGROUND COLORS */
-    --background: #F5F7FA;
-    --surface: #FFFFFF;
-    --surface-secondary: #F8FAFC;
+/* =================================
+   SWIFTRIDE GLOBAL COLOR VARIABLES
+================================= */
 
-    /* TEXT COLORS */
-    --text-primary: #172B4D;
-    --text-secondary: #627D98;
-    --text-muted: #829AB1;
-    --text-white: #FFFFFF;
+:root {
+  /* Brand colors */
+  --primary: #102A43;
+  --secondary: #FF8A35;
+  --accent: #FFF1E6;
 
-    /* BORDER COLORS */
-    --border: #E5EAF0;
-    --border-dark: #CBD5E1;
+  /* Background colors */
+  --background: #F5F7FA;
+  --surface: #FFFFFF;
 
-    /* STATUS COLORS */
-    --success: #0E9F6E;
-  --success-light: #D1FAE5;
+  /* Text colors */
+  --foreground: #172B4D;
+  --muted: #627D98;
 
-    --warning: #F59E0B;
-    --warning-light: #FEF3C7;
+  /* Border */
+  --border: #E5EAF0;
 
-    --danger: #DC2626;
-    --danger-light: #FEE2E2;
+  /* Status colors */
+  --success: #0E9F6E;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+}
 
-    --info: #2563EB;
-    --info-light: #DBEAFE;
+/* =================================
+   CONNECT CSS VARIABLES TO TAILWIND
+================================= */
 
-    --seat-available: #FFFFFF;
-    --seat-selected: #FF8A35;
-    --seat-booked: #CBD5E1;
-    --seat-reserved: #FDE68A;
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
 
-    --font-family: "Inter", Arial, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
 
-    /* Display */
-    --text-display: 64px;
-    --text-display-compact: 48px;
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
 
-    /* Headings */
-    --text-h1: 36px;
-    --text-h2: 30px;
-    --text-h3: 24px;
-    --text-h4: 20px;
-    --text-h5: 18px;
+  --color-border: var(--border);
 
-    /* Body */
-    --text-body-lg: 18px;
-    --text-body: 16px;
-    --text-body-sm: 14px;
-    --text-caption: 12px;
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
 
-    /* Font Weight */
-    --weight-regular: 400;
-    --weight-medium: 500;
-    --weight-semibold: 600;
-    --weight-bold: 700;
+/* =================================
+   GLOBAL STYLES
+================================= */
 
-    /* Line Height */
-    --leading-tight: 1.2;
-    --leading-normal: 1.5;
-    --leading-relaxed: 1.75;
+* {
+  box-sizing: border-box;
+}
 
-    --spacing-1: 4px;
-    --spacing-2: 8px;
-    --spacing-3: 12px;
-    --spacing-4: 16px;
-    --spacing-5: 20px;
-    --spacing-6: 24px;
-    --spacing-8: 32px;
-    --spacing-10: 40px;
-    --spacing-12: 48px;
-    --spacing-16: 64px;
-    --spacing-20: 80px;
+html {
+  scroll-behavior: smooth;
+}
 
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
-    --radius-2xl: 24px;
-    --radius-3xl: 32px;
-    --radius-full: 9999px;
-
-    --shadow-sm: 0 1px 3px rgba(16, 42, 67, 0.05);
-    --shadow-md: 0 4px 12px rgba(16, 42, 67, 0.08);
-    --shadow-lg: 0 8px 24px rgba(16, 42, 67, 0.10);
-    --shadow-xl: 0 16px 40px rgba(16, 42, 67, 0.12);
-
-    --container-max-width: 1200px;
-    --header-height: 72px;
-    --sidebar-width: 260px;
-
-    --transition-fast: 150ms ease;
-    --transition-normal: 250ms ease;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: var(--font-family);
-    background: var(--color-background);
-    color: var(--color-text-primary);
-    font-size: var(--text-body);
-    line-height: var(--leading-normal);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  button,
-  input,
-  select,
-  textarea {
-    font: inherit;
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  img {
-    display: block;
-    max-width: 100%;
-  }
-
-  /* Main Container */
-  .container {
-    width: min(100% - 48px, var(--container-max-width));
-    margin-inline: auto;
-  }
-
-  /* Card */
-  .card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: var(--spacing-6);
-  }
-
-  /* Primary Button */
-  .btn-primary {
-    background: var(--color-accent);
-    color: var(--color-primary-dark);
-    border: none;
-    border-radius: var(--radius-md);
-    padding: 12px 24px;
-    font-weight: var(--weight-semibold);
-    transition: var(--transition-normal);
-  }
-
-  .btn-primary:hover {
-    background: var(--color-accent-hover);
-  }
-
-  /* Secondary Button */
-  .btn-secondary {
-    background: var(--color-surface);
-    color: var(--color-primary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: 12px 24px;
-    font-weight: var(--weight-semibold);
-    transition: var(--transition-normal);
-  }
-
-  .btn-secondary:hover {
-    background: var(--color-surface-secondary);
-  }
-
-  /* Input Fields */
-  .input {
-    width: 100%;
-    padding: 12px 16px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-dark);
-    border-radius: var(--radius-md);
-    color: var(--color-text-primary);
-    outline: none;
-    transition: var(--transition-fast);
-  }
-
-  .input:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
-  }
-
-  /* Status Badge */
-  .badge-success {
-    background: var(--color-success-light);
-    color: var(--color-success);
-  }
-
-  .badge-warning {
-    background: var(--color-warning-light);
-    color: #92400E;
-  }
-
-  .badge-danger {
-    background: var(--color-danger-light);
-    color: var(--color-danger);
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
-    font-size: var(--text-caption);
-    font-weight: var(--weight-semibold);
-  }
-
-    /* RESPONSIVE */
-
-  @media (max-width: 768px) {
-    :root {
-      --text-display: 40px;
-      --text-display-compact: 36px;
-      --text-h1: 30px;
-      --text-h2: 26px;
-    }
-
-    .container {
-      width: min(100% - 32px, var(--container-max-width));
-    }
-
-    .card {
-      padding: var(--spacing-4);
-    }
-  }
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
