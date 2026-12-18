@@ -1,14 +1,17 @@
+
 import { Inter } from "next/font/google";
 import type { ReactNode, SVGProps } from "react";
-import CurrentYear from "@/components/CurrentYear";
 
 const inter = Inter({ subsets: ["latin"] });
 
 /* -------------------------------------------------------------------------- */
-/*  Data                                                                      */
+/* Data                                                                       */
 /* -------------------------------------------------------------------------- */
 
-type FooterLink = { label: string; href: string };
+type FooterLink = {
+  label: string;
+  href: string;
+};
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
@@ -47,7 +50,7 @@ const legalLinks: FooterLink[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Icons (inline SVG, no extra dependencies)                                 */
+/* Icons                                                                      */
 /* -------------------------------------------------------------------------- */
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -115,7 +118,7 @@ const LinkedInIcon = (p: IconProps) => (
 );
 
 /* -------------------------------------------------------------------------- */
-/*  Small building blocks                                                     */
+/* Social Links                                                               */
 /* -------------------------------------------------------------------------- */
 
 const socials: { label: string; href: string; icon: ReactNode }[] = [
@@ -128,24 +131,33 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
 const linkClass =
   "text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:underline underline-offset-4";
 
-const headingClass = "!mb-3.5 text-[15px] font-semibold uppercase text-white";
+const headingClass =
+  "!mb-3.5 text-[15px] font-semibold uppercase text-white";
 
 /* -------------------------------------------------------------------------- */
-/*  Footer                                                                    */
+/* Footer                                                                     */
 /* -------------------------------------------------------------------------- */
 
 export default function Footer() {
   return (
     <footer className={`bg-[#0f2a44] text-slate-300 ${inter.className}`}>
       <div className="!mx-auto w-full max-w-[1280px] !px-4 !pb-8 !pt-12 sm:!px-6 sm:!pb-10 sm:!pt-14 lg:!px-8 2xl:max-w-[1424px]">
+
         {/* Top grid */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-9">
+
           {/* Brand */}
           <div className="max-w-[360px] sm:col-span-2 lg:col-span-1">
-            <a href="/" className="inline-flex items-center gap-3.5" aria-label="SwiftRide Mobility AG home">
+            <a
+              href="/"
+              className="inline-flex items-center gap-3.5"
+              aria-label="SwiftRide Mobility AG home"
+            >
               <BusIcon className="h-[17px] w-[17px] text-orange-500" />
               <span className="flex flex-col leading-none">
-                <span className="text-[19px] font-bold tracking-tight text-white">SwiftRide</span>
+                <span className="text-[19px] font-bold tracking-tight text-white">
+                  SwiftRide
+                </span>
                 <span className="!mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-slate-300">
                   Mobility AG
                 </span>
@@ -204,12 +216,14 @@ export default function Footer() {
                   Switzerland
                 </address>
               </li>
+
               <li className="flex items-center gap-3">
                 <PhoneIcon className="h-[18px] w-[18px] shrink-0 text-orange-500" />
                 <a href="tel:+41445550120" className={linkClass}>
                   +41 44 555 01 20
                 </a>
               </li>
+
               <li className="flex items-center gap-3">
                 <MailIcon className="h-[18px] w-[18px] shrink-0 text-orange-500" />
                 <a href="mailto:hello@swiftride.ch" className={linkClass}>
@@ -226,8 +240,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 !pt-6 text-sm sm:!pt-9 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-slate-300">
-            &copy; <CurrentYear /> SwiftRide Mobility AG. All rights reserved.
+            &copy; {new Date().getFullYear()} SwiftRide Mobility AG. All rights reserved.
           </p>
+
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.label}>
@@ -238,6 +253,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+
       </div>
     </footer>
   );
