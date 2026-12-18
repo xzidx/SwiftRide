@@ -1,4 +1,8 @@
+import { Inter } from "next/font/google";
 import type { ReactNode, SVGProps } from "react";
+import CurrentYear from "@/components/CurrentYear";
+
+const inter = Inter({ subsets: ["latin"] });
 
 /* -------------------------------------------------------------------------- */
 /*  Data                                                                      */
@@ -124,7 +128,7 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
 const linkClass =
   "text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:underline underline-offset-4";
 
-const headingClass = "mb-3.5 text-[15px] font-semibold uppercase text-white";
+const headingClass = "!mb-3.5 text-[15px] font-semibold uppercase text-white";
 
 /* -------------------------------------------------------------------------- */
 /*  Footer                                                                    */
@@ -132,28 +136,28 @@ const headingClass = "mb-3.5 text-[15px] font-semibold uppercase text-white";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0f2a44] font-sans text-slate-300">
-      <div className="mx-auto max-w-[1324px] px-6 pb-10 pt-14 sm:px-8 xl:px-0">
+    <footer className={`bg-[#0f2a44] text-slate-300 ${inter.className}`}>
+      <div className="!mx-auto w-full max-w-[1280px] !px-4 !pb-8 !pt-12 sm:!px-6 sm:!pb-10 sm:!pt-14 lg:!px-8 2xl:max-w-[1424px]">
         {/* Top grid */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-9">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-9">
           {/* Brand */}
-          <div className="max-w-[360px]">
+          <div className="max-w-[360px] sm:col-span-2 lg:col-span-1">
             <a href="/" className="inline-flex items-center gap-3.5" aria-label="SwiftRide Mobility AG home">
               <BusIcon className="h-[17px] w-[17px] text-orange-500" />
               <span className="flex flex-col leading-none">
                 <span className="text-[19px] font-bold tracking-tight text-white">SwiftRide</span>
-                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-slate-300">
+                <span className="!mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-slate-300">
                   Mobility AG
                 </span>
               </span>
             </a>
 
-            <p className="mt-4 text-[15px] leading-6 text-slate-300">
+            <p className="!mt-4 text-[15px] leading-6 text-slate-300">
               Premium coach travel across Switzerland and Europe. Comfortable journeys,
               affordable fares, and effortless booking.
             </p>
 
-            <ul className="mt-5 flex gap-2">
+            <ul className="!mt-5 flex gap-2">
               {socials.map(({ label, href, icon }) => (
                 <li key={label}>
                   <a
@@ -174,7 +178,7 @@ export default function Footer() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className={headingClass}>{col.title}</h3>
-              <ul className="space-y-3 text-[15px] leading-6">
+              <ul className="flex flex-col gap-3 text-[15px] leading-6">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a href={l.href} className={linkClass}>
@@ -189,9 +193,9 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className={headingClass}>Get in touch</h3>
-            <ul className="space-y-3.5 text-[15px]">
+            <ul className="flex flex-col gap-3.5 text-[15px]">
               <li className="flex items-start gap-3">
-                <PinIcon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-orange-500" />
+                <PinIcon className="!mt-0.5 h-[18px] w-[18px] shrink-0 text-orange-500" />
                 <address className="not-italic leading-[22px]">
                   Bahnhofstrasse 21,
                   <br />
@@ -217,12 +221,12 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="mt-10 border-t border-white/10" />
+        <hr className="!mt-10 border-t border-white/10" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-3 pt-9 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 !pt-6 text-sm sm:!pt-9 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-slate-300">
-            &copy; {new Date().getFullYear()} SwiftRide Mobility AG. All rights reserved.
+            &copy; <CurrentYear /> SwiftRide Mobility AG. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
