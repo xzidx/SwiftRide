@@ -41,7 +41,7 @@ public class BookingService {
         Booking booking = getBookingById(id);
 
         booking.setUser(bookingDetails.getUser());
-        booking.setSchedule(bookingDetails.getSchedule());
+        // booking.setSchedule(bookingDetails.getSchedule());
         booking.setBookingReference(bookingDetails.getBookingReference());
         booking.setBookingDate(bookingDetails.getBookingDate());
         booking.setTotalPrice(bookingDetails.getTotalPrice());

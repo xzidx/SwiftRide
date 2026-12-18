@@ -19,9 +19,9 @@ public class Booking {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "schedule_id", nullable = false)
-    private Schedule schedule;
+    // @ManyToOne
+    // @JoinColumn(name = "schedule_id", nullable = false)
+    // private Schedule schedule;
 
     @Column(name = "booking_reference", nullable = false)
     private String bookingReference;

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 set -uo pipefail
@@ -8,21 +9,27 @@ cd "$ROOT_DIR"
 BACKEND_PID=""
 FRONTEND_PID=""
 DB_STARTED=0
+CLEANING_UP=0
 
 cleanup() {
+    if [[ "$CLEANING_UP" -eq 1 ]]; then
+        return
+    fi
+    CLEANING_UP=1
+
     echo ""
     echo "Stopping SwiftRide..."
 
-    if [[ -n "$BACKEND_PID" ]]; then
-        kill "$BACKEND_PID" 2>/dev/null || true
-    fi
+    # Stop entire process groups, including child processes.
+    for pid in "$FRONTEND_PID" "$BACKEND_PID"; do
+        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+            kill -TERM -- "-$pid" 2>/dev/null || true
+        fi
+    done
 
-    if [[ -n "$FRONTEND_PID" ]]; then
-        kill "$FRONTEND_PID" 2>/dev/null || true
-    fi
-
-    [[ -n "$BACKEND_PID" ]] && wait "$BACKEND_PID" 2>/dev/null || true
+    # Wait for services to finish.
     [[ -n "$FRONTEND_PID" ]] && wait "$FRONTEND_PID" 2>/dev/null || true
+    [[ -n "$BACKEND_PID" ]] && wait "$BACKEND_PID" 2>/dev/null || true
 
     if [[ "$DB_STARTED" -eq 1 ]]; then
         docker compose down
@@ -32,7 +39,14 @@ cleanup() {
 }
 
 trap cleanup EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+if ! command -v setsid >/dev/null 2>&1; then
+    echo "Error: setsid is required. Install util-linux."
+    exit 1
+fi
 
 if [[ ! -f .env ]]; then
     echo "Missing .env file."
@@ -60,7 +74,7 @@ export DB_PASSWORD="$POSTGRES_PASSWORD"
 echo "Starting PostgreSQL with Docker..."
 
 if ! docker compose up -d --wait postgres; then
-    echo "Could not start PostgreSQL. Check Docker and your configured port."
+    echo "Could not start PostgreSQL."
     exit 1
 fi
 
@@ -75,11 +89,19 @@ fi
 
 echo ""
 echo "Starting Spring Boot..."
-(cd "$ROOT_DIR/swiftride-backend" && exec ./mvnw spring-boot:run) &
+
+setsid bash -c '
+    cd "$1/swiftride-backend" || exit 1
+    exec ./mvnw spring-boot:run
+' _ "$ROOT_DIR" &
 BACKEND_PID=$!
 
 echo "Starting Next.js..."
-(cd "$ROOT_DIR/swiftride-frontend" && exec npm run dev) &
+
+setsid bash -c '
+    cd "$1/swiftride-frontend" || exit 1
+    exec npm run dev
+' _ "$ROOT_DIR" &
 FRONTEND_PID=$!
 
 echo ""
@@ -89,5 +111,6 @@ echo "Backend:  http://localhost:8081"
 echo "Database: localhost:${POSTGRES_PORT}"
 echo ""
 echo "Press Ctrl+C to stop everything."
+echo "Closing this terminal will also stop everything."
 
 wait -n "$BACKEND_PID" "$FRONTEND_PID"
