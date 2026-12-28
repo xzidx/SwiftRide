@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import type { ReactNode, SVGProps } from "react";
 import CurrentYear from "@/components/CurrentYear";
 
@@ -142,7 +143,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-9">
           {/* Brand */}
           <div className="max-w-[360px] sm:col-span-2 lg:col-span-1">
-            <a href="/" className="inline-flex items-center gap-3.5" aria-label="SwiftRide Mobility AG home">
+            <Link href="/" className="inline-flex items-center gap-3.5" aria-label="SwiftRide Mobility AG home">
               <BusIcon className="h-[17px] w-[17px] text-orange-500" />
               <span className="flex flex-col leading-none">
                 <span className="text-[19px] font-bold tracking-tight text-white">SwiftRide</span>
@@ -150,7 +151,7 @@ export default function Footer() {
                   Mobility AG
                 </span>
               </span>
-            </a>
+            </Link>
 
             <p className="!mt-4 text-[15px] leading-6 text-slate-300">
               Premium coach travel across Switzerland and Europe. Comfortable journeys,
