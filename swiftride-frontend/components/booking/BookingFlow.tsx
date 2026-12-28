@@ -3,9 +3,10 @@
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes } from "react";
-import { CITIES, formatDate, isoDate, money, seatPosition, type City } from "@/lib/trips";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes } from "react";
+import { formatDate, money, seatPosition } from "@/lib/trips";
 import { tripsFor, useBooking, type Passenger } from "@/components/booking/BookingProvider";
+import ChooseTrip from "@/components/booking/ChooseTrip";
 import SeatMap from "@/components/booking/SeatMap";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
@@ -44,7 +45,7 @@ function Progress({ current, basePath }: { current: number; basePath: string }) 
 function PageFrame({ current, tripId, children }: { current: number; tripId?: string; children: React.ReactNode }) {
   const basePath = tripId ? `/customer/trips/${encodeURIComponent(tripId)}` : "/customer/trips";
   return <div className="w-full"><main data-booking-flow className={`${inter.className} mx-auto max-w-[1437px] px-4 py-10 font-sans text-ink antialiased sm:px-14`}>
-    <Progress current={current} basePath={basePath} />{children}
+    {current > 0 && <Progress current={current} basePath={basePath} />}{children}
   </main></div>;
 }
 
@@ -62,26 +63,6 @@ function JourneySummary({ trip, seat, action }: { trip: NonNullable<ReturnType<t
     <p className="mt-5 text-xs text-muted">Free cancellation up to 24 hours before departure.</p>
     {action && <button type={action.submit ? "submit" : "button"} form={action.form} disabled={action.disabled} onClick={action.onClick} className="mt-5 w-full rounded-lg bg-brand px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50">{action.label} →</button>}
   </aside>;
-}
-
-function ChooseTripPage() {
-  const { ready, search, setSearch, chooseTrip } = useBooking();
-  const router = useRouter();
-  const [today, setToday] = useState("");
-  useEffect(() => {
-    queueMicrotask(() => setToday(isoDate()));
-  }, []);
-  const trips = useMemo(() => tripsFor(search, today), [search, today]);
-  if (!ready) return null;
-  const setCity = (key: "from" | "to", other: "from" | "to", value: City) => setSearch({ ...search, [key]: value, ...(search[other] === value ? { [other]: search[key] } : {}) });
-  return <PageFrame current={0}><Header kicker="WHERE TO NEXT?" title="Choose your trip">Pick your route and date, then select a bus.</Header>
-    <div className="mt-6 grid gap-4 rounded-2xl border border-line p-5 sm:grid-cols-3">
-      {([["from", "to", "From"], ["to", "from", "To"]] as const).map(([key, other, label]) => <label key={key} className="text-xs font-semibold text-muted">{label}<select className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus:outline-2 focus:outline-brand" value={search[key]} onChange={(event) => setCity(key, other, event.target.value as City)}>{CITIES.map((city) => <option key={city}>{city}</option>)}</select></label>)}
-      <label className="text-xs font-semibold text-muted">Date<input type="date" className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus:outline-2 focus:outline-brand" min={today} value={search.date} onChange={(event) => setSearch({ ...search, date: event.target.value })} /></label>
-    </div>
-    {trips.length === 0 && <p className="mt-6 text-sm">Choose today or a later date.</p>}
-    <ul className="mt-6 space-y-4">{trips.map((trip) => <li key={trip.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-5"><div><p className="font-bold">{trip.departure} → {trip.arrival}</p><p className="mt-1.5 text-[13px] text-muted">{trip.operator} · {trip.code} · {trip.duration} · {formatDate(trip.date)}</p><p className="mt-1 text-xs text-muted">{trip.fromStation} → {trip.toStation}</p></div><div className="flex items-center gap-5"><div className="text-right"><p className="text-xl font-bold">{money(trip.fare)}</p><p className="text-xs text-muted">{40 - trip.bookedSeats.size} seats left</p></div><button type="button" onClick={() => { chooseTrip(trip); router.push(`/customer/trips/${encodeURIComponent(trip.id)}/seats`); }} className="rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark">Select seat →</button></div></li>)}</ul>
-  </PageFrame>;
 }
 
 function clock(deadline: number): string {
@@ -229,8 +210,12 @@ function ConfirmationPage({ bookingId }: { bookingId: string }) {
   </PageFrame>;
 }
 
+function ChooseTripPageContainer() {
+  return <PageFrame current={0}><ChooseTrip /></PageFrame>;
+}
+
 export default function BookingFlow({ step, tripId, bookingId }: { step: BookingStep; tripId?: string; bookingId?: string }) {
-  if (step === "trips") return <ChooseTripPage />;
+  if (step === "trips") return <ChooseTripPageContainer />;
   if (step === "seats") return <SeatPage tripId={tripId ?? ""} />;
   if (step === "passengers") return <PassengerPage tripId={tripId ?? ""} />;
   return <ConfirmationPage bookingId={bookingId ?? ""} />;
