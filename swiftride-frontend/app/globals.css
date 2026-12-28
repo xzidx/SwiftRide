@@ -1,5 +1,20 @@
   @import "tailwindcss";
-  :root {
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #102a48;
+  --color-muted: #64748b;
+  --color-line: #dbe3ee;
+  --color-brand: #c75216;
+  --color-brand-dark: #a94410;
+  --color-success: #1f7048;
+  --color-success-soft: #e6f4ec;
+  --color-booked: #e2e8f0;
+  --color-cabin: #f7f9fc;
+}
+
+  /* Keep these legacy global styles off the booking pages. They are unlayered,
+     so otherwise they override Tailwind's layered spacing and typography utilities. */
+  :root:not(:has([data-booking-flow])) {
     /* BRAND COLORS */
     --primary: #102A43;
     --primary-light: #243F5A;
@@ -105,17 +120,17 @@
     --transition-normal: 250ms ease;
   }
 
-  * {
+  :root:not(:has([data-booking-flow])) * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
 
-  html {
+  :root:not(:has([data-booking-flow])) {
     scroll-behavior: smooth;
   }
 
-  body {
+  body:not(:has([data-booking-flow])) {
     font-family: var(--font-family);
     background: var(--color-background);
     color: var(--color-text-primary);
@@ -124,23 +139,23 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  button,
-  input,
-  select,
-  textarea {
+  body:not(:has([data-booking-flow])) button,
+  body:not(:has([data-booking-flow])) input,
+  body:not(:has([data-booking-flow])) select,
+  body:not(:has([data-booking-flow])) textarea {
     font: inherit;
   }
 
-  button {
+  body:not(:has([data-booking-flow])) button {
     cursor: pointer;
   }
 
-  a {
+  body:not(:has([data-booking-flow])) a {
     color: inherit;
     text-decoration: none;
   }
 
-  img {
+  body:not(:has([data-booking-flow])) img {
     display: block;
     max-width: 100%;
   }
