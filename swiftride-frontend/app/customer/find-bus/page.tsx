@@ -1,118 +1,358 @@
+"use client";
+import BusCard from "./BusCard";
+import { useState } from "react";
 import "./find-bus.css";
-import Icon from "@/app/customer/find-bus/Icon";
-const times = [
-  ["Early Morning", "00:00 – 06:00"],
-  ["Morning", "06:00 – 12:00"],
-  ["Afternoon", "12:00 – 18:00"],
-  ["Evening", "18:00 – 24:00"],
+import type {Bus} from "./types";
+
+const cities = [
+  "Zurich",
+  "Geneva",
+  "Bern",
+  "Basel",
+  "Lausanne",
+  "Lucerne",
+  "Lugano",
+  "Interlaken",
 ];
-const types = ["Luxury Coach", "Panorama Coach", "Executive", "Double Decker", "Standard Coach"];
+const API_URL = "http://localhost:8080/api/buses";
 
 export default function FindBusPage() {
+  const [buses, setBuses] = useState<Bus[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
+  const [error, setError] = useState("");
+
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [date, setDate] = useState("2026-12-08");
+  const [passengers, setPassengers] = useState(1);
+
+  const [maxPrice, setMaxPrice] = useState(40);
+  const [departureTime, setDepartureTime] = useState<string[]>([]);
+  const [busTypes, setBusTypes] = useState<string[]>([]);
+  const [availableOnly, setAvailableOnly] = useState(false);
+
+  const [sortBy, setSortBy] = useState("recommended");
+  const [loading, setLoading] = useState(false);
+
+  async function searchBuses() {
+    if (!from.trim() || !to.trim() || !date) {
+      setError("Please select your departure, destination, and travel date.");
+      return;
+    }
+
+    if (from.trim().toLowerCase() === to.trim().toLowerCase()) {
+      setError("Departure and destination cities must be different.");
+      return;
+    }
+
+    setHasSearched(true);
+    setLoading(true);
+    setError("");
+    setBuses([]);
+
+    try {
+      const params = new URLSearchParams({
+        from,
+        to,
+        date,
+        passengers: passengers.toString(),
+      });
+
+      const response = await fetch(`${API_URL}?${params}`);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch buses");
+      }
+
+      const data: Bus[] = await response.json();
+
+      setBuses(data);
+    } catch (error) {
+      console.error("Search buses error:", error);
+      setError("Unable to search buses. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function toggleFilter(
+    value: string,
+    list: string[],
+    setList: (value: string[]) => void,
+  ) {
+    if (list.includes(value)) {
+      setList(list.filter((item) => item !== value));
+    } else {
+      setList([...list, value]);
+    }
+  }
+
+  const filteredBuses = buses
+    .filter((bus) => bus.price <= maxPrice)
+    .filter((bus) => busTypes.length === 0 || busTypes.includes(bus.type))
+    .filter((bus) => {
+      if (departureTime.length === 0) return true;
+
+      const hour = Number(bus.departure.split(":")[0]);
+
+      return departureTime.some((time) => {
+        if (time === "Early Morning") return hour < 6;
+        if (time === "Morning") return hour >= 6 && hour < 12;
+        if (time === "Afternoon") return hour >= 12 && hour < 18;
+        if (time === "Evening") return hour >= 18;
+
+        return false;
+      });
+    })
+    .filter((bus) => {
+      if (!availableOnly) return true;
+
+      return bus.seatsAvailable >= passengers;
+    })
+    .sort((a, b) => {
+      if (sortBy === "price") {
+        return a.price - b.price;
+      }
+
+      if (sortBy === "departure") {
+        return a.departure.localeCompare(b.departure);
+      }
+
+      return a.id - b.id;
+    });
+
+  function resetFilters() {
+    setMaxPrice(40);
+    setDepartureTime([]);
+    setBusTypes([]);
+    setAvailableOnly(false);
+  }
+
   return (
-    <div className="find-bus-page">
-      <main className="find-bus container">
+    <main className="find-bus-page">
+      {/* PAGE HEADER */}
+
+      <section className="page-heading">
         <h1>Find a Bus</h1>
-        <p className="subtitle">Choose your route and travel date to see available coaches.</p>
 
-        <form className="search-form">
-          <div className="field">
-            <label htmlFor="from">From</label>
-            <div className="control">
-              <Icon name="pin" className="icon-accent" />
-              <select id="from"><option>Departure city</option></select>
-              <Icon name="chevron" className="icon-chevron" />
-            </div>
-          </div>
+        <p>
+          {from} → {to} · {date} · {passengers} passenger(s)
+        </p>
+      </section>
 
-          <button type="button" className="swap" aria-label="Swap cities">
-            <Icon name="swap" />
-          </button>
+      {/* SEARCH FORM */}
 
-          <div className="field">
-            <label htmlFor="to">To</label>
-            <div className="control">
-              <Icon name="pin" className="icon-accent" />
-              <select id="to"><option>Destination city</option></select>
-              <Icon name="chevron" className="icon-chevron" />
-            </div>
-          </div>
+      <form
+        className="bus-search-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          searchBuses();
+        }}
+      >
+        {/* FROM */}
+        <div className="search-field">
+          <label>FROM</label>
 
-          <div className="field field-date">
-            <label htmlFor="date">Travel date</label>
-            <div className="control">
-              <Icon name="calendar" className="icon-accent" />
-              <input id="date" type="date" defaultValue="2026-12-08" />
-            </div>
-          </div>
+          <select
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+            required
+          >
+            <option value="">Departure city</option>
 
-          <div className="field field-passengers">
-            <label htmlFor="passengers">Passengers</label>
-            <div className="control">
-              <Icon name="users" className="icon-accent" />
-              <select id="passengers">
-                <option>1 passenger</option>
-                <option>2 passengers</option>
-                <option>3 passengers</option>
-              </select>
-              <Icon name="chevron" className="icon-chevron" />
-            </div>
-          </div>
-
-          <button type="button" className="btn-primary search-btn">
-            <Icon name="search" /> Search Buses
-          </button>
-        </form>
-
-        <div className="layout">
-          <aside>
-            <form className="card filters">
-              <div className="filters-head">
-                <h2><Icon name="filters" /> Filters</h2>
-                <button type="reset" className="reset">× Reset</button>
-              </div>
-
-              <div className="price-head">
-                <label htmlFor="price">Max price</label>
-                <output htmlFor="price">CHF 100</output>
-              </div>
-              <input id="price" type="range" min={10} max={100} defaultValue={100} />
-              <div className="price-limits"><span>CHF 10</span><span>CHF 100</span></div>
-
-              <fieldset className="times">
-                <legend>Departure time</legend>
-                {times.map(([label, hours]) => (
-                  <label className="check" key={label}>
-                    <input type="checkbox" />
-                    {label}<small>{hours}</small>
-                  </label>
-                ))}
-              </fieldset>
-
-              <fieldset className="types">
-                <legend>Bus type</legend>
-                {types.map((type) => (
-                  <label className="check" key={type}>
-                    <input type="checkbox" />
-                    {type}
-                  </label>
-                ))}
-              </fieldset>
-
-              <label className="check only-available">
-                <input type="checkbox" />
-                Only show available
-              </label>
-            </form>
-          </aside>
-
-          <section className="empty">
-            <div className="empty-icon"><Icon name="zoom" /></div>
-            <h2>Where do you want to go?</h2>
-            <p>Use the search form above to pick your departure city,<br />destination, and travel date.</p>
-          </section>
+            {cities.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
+          </select>
         </div>
-      </main>
-    </div>
+
+        {/* SWAP */}
+        <button
+          type="button"
+          className="swap-button"
+          onClick={() => {
+            setFrom(to);
+            setTo(from);
+          }}
+        >
+          ⇄
+        </button>
+
+        {/* TO */}
+        <div className="search-field">
+          <label>TO</label>
+
+          <select value={to} onChange={(e) => setTo(e.target.value)} required>
+            <option value="">Destination city</option>
+
+            {cities
+              .filter((city) => city !== from)
+              .map((city) => (
+                <option key={city} value={city}>
+                  {city}
+                </option>
+              ))}
+          </select>
+        </div>
+
+        {/* TRAVEL DATE */}
+        <div className="search-field">
+          <label>TRAVEL DATE</label>
+
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
+        </div>
+
+        {/* PASSENGERS */}
+        <div className="search-field">
+          <label>PASSENGERS</label>
+
+          <select
+            value={passengers}
+            onChange={(e) => setPassengers(Number(e.target.value))}
+          >
+            {[1, 2, 3, 4, 5, 6].map((number) => (
+              <option key={number} value={number}>
+                {number} passenger(s)
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button className="search-button" type="submit">
+          {loading ? "Searching..." : "⌕ Search Buses"}
+        </button>
+      </form>
+
+      {/* SEARCH RESULTS */}
+
+      <div className="bus-results-layout">
+        {/* FILTER SIDEBAR */}
+
+        <aside className="bus-filter">
+
+          <div className="filter-section">
+            <h3>Departure time</h3>
+
+            {["Early Morning", "Morning", "Afternoon", "Evening"].map(
+              (time) => (
+                <label className="filter-option" key={time}>
+                  <input
+                    type="checkbox"
+                    checked={departureTime.includes(time)}
+                    onChange={() =>
+                      toggleFilter(time, departureTime, setDepartureTime)
+                    }
+                  />
+
+                  {time}
+                </label>
+              ),
+            )}
+          </div>
+
+          <div className="filter-section">
+            <h3>Bus type</h3>
+
+            {[
+              "Luxury Coach",
+              "Panorama Coach",
+              "Executive",
+              "Double Decker",
+              "Standard Coach",
+            ].map((type) => (
+              <label className="filter-option" key={type}>
+                <input
+                  type="checkbox"
+                  checked={busTypes.includes(type)}
+                  onChange={() => toggleFilter(type, busTypes, setBusTypes)}
+                />
+
+                {type}
+              </label>
+            ))}
+          </div>
+        </aside>
+
+        {/* BUS CARDS */}
+        
+
+        <section className="bus-results">
+          {!hasSearched ? (
+            // INITIAL UI
+            <div className="empty-search">
+              <div className="empty-search-icon">⌕</div>
+
+              <h2>Where do you want to go?</h2>
+
+              <p>
+                Use the search form above to pick your departure city,
+                <br />
+                destination, and travel date.
+              </p>
+            </div>
+          ) : loading ? (
+            // LOADING UI
+            <div className="empty-search">
+              <h2>Searching for buses...</h2>
+              <p>Please wait while we find available coaches.</p>
+            </div>
+          ) : error ? (
+            // ERROR UI
+            <div className="empty-search">
+              <h2>Something went wrong</h2>
+              <p>{error}</p>
+            </div>
+          ) : filteredBuses.length > 0 ? (
+            // RESULTS UI
+            <>
+              <div className="results-toolbar">
+                <span>{filteredBuses.length} buses found</span>
+
+                <label>
+                  Sort by
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                  >
+                    <option value="recommended">Recommended</option>
+                    <option value="price">Lowest Price</option>
+                    <option value="departure">Departure Time</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="bus-card-grid">
+  {filteredBuses.map((bus) => (
+    <BusCard
+      key={bus.id}
+      bus={bus}
+      passengers={passengers}
+    />
+  ))}
+</div>
+            </>
+          ) : (
+            // NO BUS FOUND
+            <div className="empty-search">
+              <div className="empty-search-icon">⌕</div>
+
+              <h2>No buses available</h2>
+
+              <p>
+                Sorry, we couldn't find buses for this route
+                <br />
+                on your selected travel date.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
   );
 }
