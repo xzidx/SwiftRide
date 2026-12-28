@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
+import BusCategories from "@/components/BusCategories";
 const destinations = [
   {
     name: "Interlaken",
@@ -522,6 +522,8 @@ export default function HomePage() {
             WHY CHOOSE SWIFTRIDE
         ================================= */}
 
+       
+
         <section className="bg-surface px-5 py-20 md:px-8 md:py-24">
           <div className="mx-auto max-w-[85rem]">
             <SectionHeading
@@ -553,9 +555,13 @@ export default function HomePage() {
           </div>
         </section>
 
+
+          <BusCategories />
+               
         {/* =================================
             FEATURED TRIPS
         ================================= */}
+        
 
         <section className="bg-background px-5 py-20 md:px-8 md:py-24">
           <div className="mx-auto max-w-[85rem]">

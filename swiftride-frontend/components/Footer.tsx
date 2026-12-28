@@ -240,7 +240,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 !pt-6 text-sm sm:!pt-9 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-slate-300">
-            &copy; {new Date().getFullYear()} SwiftRide Mobility AG. All rights reserved.
+            &copy; 2026 SwiftRide Mobility AG. All rights reserved.
           </p>
 
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
