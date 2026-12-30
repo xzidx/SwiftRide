@@ -56,10 +56,5 @@ public class Route {
         this.distance = distance;
     }
 
-    public Schedule getSchedule(){
-        return schedule;
-    }
-    public void setSchedule( Schedule schedule){
-        this.schedule = schedule;
-    }
+    
 }

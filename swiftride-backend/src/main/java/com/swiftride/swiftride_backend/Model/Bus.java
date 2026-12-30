@@ -1,4 +1,7 @@
 package com.swiftride.swiftride_backend.Model;
+import org.springframework.core.annotation.MergedAnnotations.Search;
+import org.springframework.scheduling.annotation.Scheduled;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,7 +26,7 @@ public class Bus {
 
     @OneToMany
     @JoinColumn ( name = "seat_id")
-    private Seat seat;
+    private Search seat;
 
     public Long getId(){
         return id;
@@ -31,9 +34,5 @@ public class Bus {
     public void setId (Long id){
         this.id = id;
     }
-
-
-
-
 
 }
