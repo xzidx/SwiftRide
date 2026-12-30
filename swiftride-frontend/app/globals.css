@@ -66,3 +66,18 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+.form-input {
+  width: 100%;
+  border: 1px solid #E5EAF0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #334E68;
+  outline: none;
+  background: white;
+}
+
+.form-input:focus {
+  border-color: #FF8A35;
+}
