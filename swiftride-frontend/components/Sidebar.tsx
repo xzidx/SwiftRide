@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   MapPin,
@@ -33,6 +33,16 @@ export default function Sidebar({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleSignOut = () => {
+    // Replace with your actual authentication logout logic.
+    router.push("/admin/login");
+  };
+
+  const settingsActive =
+    pathname === "/admin/settings" ||
+    pathname.startsWith("/admin/settings/");
 
   return (
     <div className="min-h-screen bg-[#F4F7FA]">
@@ -44,6 +54,7 @@ export default function Sidebar({
           <h1 className="text-[26px] font-extrabold tracking-tight">
             SwiftRide
           </h1>
+
           <p className="mt-1 text-[10px] font-bold tracking-[2.5px] text-[#9FB1C4]">
             OPERATIONS CONSOLE
           </p>
@@ -126,12 +137,28 @@ export default function Sidebar({
         {/* FOOTER */}
         <div className="mt-6 border-t border-[#294158] pt-5">
           <div className="flex items-center justify-between px-2">
-            <button className="flex items-center gap-2 text-xs font-medium text-[#9FB1C4] transition hover:text-white">
+
+            {/* SETTINGS */}
+            <Link
+              href="/admin/settings"
+              className={`flex items-center gap-2 text-xs font-medium transition ${
+                settingsActive
+                  ? "text-[#F29B6C]"
+                  : "text-[#9FB1C4] hover:text-white"
+              }`}
+            >
               <Settings size={16} strokeWidth={1.8} />
               Settings
-            </button>
+              {settingsActive && (
+                <span className="ml-1 h-1.5 w-1.5 rounded-full bg-[#F29B6C]" />
+              )}
+            </Link>
 
-            <button className="flex items-center gap-2 text-xs font-medium text-[#9FB1C4] transition hover:text-white">
+            {/* SIGN OUT */}
+            <button
+              onClick={handleSignOut}
+              className="flex items-center gap-2 text-xs font-medium text-[#9FB1C4] transition hover:text-white"
+            >
               <LogOut size={16} strokeWidth={1.8} />
               Sign out
             </button>
